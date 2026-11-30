@@ -230,12 +230,20 @@ Please share details and pricing.
     openWhatsApp(message);
   };
 
-  /* Local date (India time ke hisab se aaj ki date) */
-  const now = new Date();
-  const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(
-    2,
-    "0"
-  )}-${String(now.getDate()).padStart(2, "0")}`;
+  /* Aaj ki date aur saal - browser me hi calculate hota hai (build error fix) */
+  const [today, setToday] = useState("");
+  const [year, setYear] = useState("");
+
+  useEffect(() => {
+    const now = new Date();
+    setToday(
+      `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(
+        2,
+        "0"
+      )}-${String(now.getDate()).padStart(2, "0")}`
+    );
+    setYear(String(now.getFullYear()));
+  }, []);
 
   return (
     <>
@@ -839,8 +847,7 @@ Please share details and pricing.
         {/* FOOTER BOTTOM */}
         <div className="footer-bottom">
           <p>
-            © {new Date().getFullYear()} Galaxy Beauty Parlour. All Rights
-            Reserved.
+            © {year} Galaxy Beauty Parlour. All Rights Reserved.
           </p>
 
           <p className="footer-tagline">
