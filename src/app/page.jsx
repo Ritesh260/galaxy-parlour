@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-const WHATSAPP_NUMBER = "91XXXXXXXXXX"; // Apna WhatsApp number daalna
+const WHATSAPP_NUMBER = "919839621748"; // 91 (country code) + 9839621748
 
 const lehengas = [
   {
@@ -177,11 +177,6 @@ export default function Home() {
   };
 
   const openWhatsApp = (message) => {
-    if (WHATSAPP_NUMBER === "91XXXXXXXXXX") {
-      notify("Please add your WhatsApp number in page.jsx");
-      return;
-    }
-
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
       message
     )}`;
@@ -294,7 +289,7 @@ Please share details and pricing.
             className="nav-book"
             onClick={() => setMenuOpen(false)}
           >
-            Book Appointment 
+            Book Appointment
           </a>
         </nav>
       </header>
@@ -318,7 +313,7 @@ Please share details and pricing.
 
             <div className="hero-actions">
               <a href="#booking" className="btn btn-primary">
-                Book Your Appointment ↗
+                Book Your Appointment
               </a>
 
               <a href="#bridal" className="btn btn-outline">
@@ -541,7 +536,7 @@ Please share details and pricing.
                 type="button"
                 onClick={handleBridalBooking}
               >
-                Book This Bridal Look ↗
+                Book This Bridal Look
               </button>
 
               <small className="note">
@@ -713,7 +708,7 @@ Please share details and pricing.
             </div>
 
             <button type="submit" className="btn btn-primary full-btn">
-              Request Appointment ↗
+              Request Appointment
             </button>
 
             <small className="form-note">
@@ -849,7 +844,7 @@ Please share details and pricing.
           </p>
 
           <p className="footer-tagline">
-            Made with <span>♥</span> for Every Beautiful Woman
+            Made with <span>♥</span> by Ritesh Mali
           </p>
 
           <a href="#home" className="back-to-top">
